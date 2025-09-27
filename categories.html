@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CareerLaunch — Categories</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="top-hero">
+    <div class="top-row">
+      <div style="font-weight:800">CareerLaunch</div>
+      <div class="profile-section">
+        <button class="btn-outline" id="allJobsBtn">All Jobs</button>
+        <button class="profile-btn" id="profileToggle">Profile ▼</button>
+        <div id="profileDropdown" class="profile-dropdown">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar"></div>
+            <div class="profile-info">
+              <h4 id="profileName">User</h4>
+              <p id="profileEmail"></p>
+            </div>
+          </div>
+          
+          <div class="profile-section-item">
+            <div class="profile-section-title">Resume</div>
+            <div class="resume-upload">
+              <form id="resumeForm" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".pdf,.doc,.docx" />
+                <input type="hidden" name="email" id="resumeEmail" />
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+                  <button type="submit" class="btn">Upload</button>
+                </div>
+              </form>
+              <div class="resume-status" id="resumeStatus">No resume uploaded</div>
+            </div>
+          </div>
+          
+          <div class="profile-section-item">
+            <div class="profile-section-title">Quick Links</div>
+            <div class="profile-links">
+              <a href="/dashboard" class="profile-link dashboard">Dashboard</a>
+              <a href="/jobs" class="profile-link">Browse Jobs</a>
+              <a href="#" class="profile-link resume" id="resumeLink" target="_blank">View Resume</a>
+              <a href="/study_materials" class="profile-link study" target="_blank">Study Materials</a>
+              <a href="#" class="profile-link logout" id="logoutLink">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>What type of corporate jobs are you searching for?</h2>
+    <div class="grid">
+      <div class="category-card" onclick="choose('Engineering')">
+        <h3>🚀 Engineering</h3>
+        <p class="muted">Software, Backend, Frontend, Mobile, DevOps</p>
+      </div>
+      <div class="category-card" onclick="choose('Data')">
+        <h3>📊 Data & ML</h3>
+        <p class="muted">Data Scientist, ML Engineer, Analyst</p>
+      </div>
+      <div class="category-card" onclick="choose('Design')">
+        <h3>🎨 Design</h3>
+        <p class="muted">UI/UX, Graphic, Product Design</p>
+      </div>
+      <div class="category-card" onclick="choose('Marketing')">
+        <h3>📈 Marketing</h3>
+        <p class="muted">Growth, Content, Campaigns</p>
+      </div>
+      <div class="category-card" onclick="choose('Sales')">
+        <h3>💼 Sales</h3>
+        <p class="muted">Field Sales, Account Management</p>
+      </div>
+      <div class="category-card" onclick="choose('HR')">
+        <h3>👥 HR / Talent</h3>
+        <p class="muted">Recruitment, People Ops</p>
+      </div>
+      <div class="category-card" onclick="choose('Finance')">
+        <h3>💰 Finance</h3>
+        <p class="muted">Analyst, Risk, Compliance</p>
+      </div>
+      <div class="category-card" onclick="choose('Operations')">
+        <h3>⚙️ Operations</h3>
+        <p class="muted">Supply Chain, Logistics, Ops</p>
+      </div>
+      <div class="category-card" onclick="choose('Internship')">
+        <h3>🎓 Internships</h3>
+        <p class="muted">Entry-level / internship openings</p>
+      </div>
+    </div>
+  </div>
+
+<script src="/static/app.js"></script>
+<script>
+function choose(category){
+  location.href = '/jobs?category=' + encodeURIComponent(category);
+}
+
+document.getElementById('allJobsBtn').addEventListener('click', ()=> location.href = '/jobs?all=1');
+
+// Initialize profile avatar with user's initial
+document.addEventListener('DOMContentLoaded', () => {
+  let user = JSON.parse(localStorage.getItem('career_user') || '{}');
+  
+  // Set demo user if no user found
+  if (!user.email) {
+    user.email = 'demo@careerlaunch.com';
+    localStorage.setItem('career_user', JSON.stringify(user));
+  }
+  
+  if(user.email) {
+    const avatar = document.getElementById('profileAvatar');
+    const name = document.getElementById('profileName');
+    
+    if (avatar) avatar.textContent = user.email.charAt(0).toUpperCase();
+    if (name) name.textContent = user.email.split('@')[0];
+  }
+});
+</script>
+</body>
+</html>

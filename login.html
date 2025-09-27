@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CareerLaunch — Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="top-hero">
+    <div class="top-row">
+      <div class="logo">CareerLaunch</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <h2>Welcome to CareerLaunch</h2>
+      <p class="muted">Sign in to continue (demo). Use any email and password — we store email in localStorage for the session.</p>
+
+      <div style="margin-top:12px">
+        <label for="email">Email</label>
+        <input id="email" placeholder="you@example.com" />
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="password" />
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          <button class="btn" id="loginBtn">Login</button>
+        </div>
+      </div>
+
+      <p class="muted">Tip: After login you will see a profile menu at the top-right where you can upload your resume and access study materials.</p>
+    </div>
+  </div>
+
+<script>
+document.getElementById('loginBtn').addEventListener('click', ()=>{
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  if(!email || !password){ alert('Enter email and password'); return; }
+  // store in localStorage for demo
+  localStorage.setItem('career_user', JSON.stringify({ email: email }));
+  window.location.href = '/dashboard';
+});
+</script>
+</body>
+</html>

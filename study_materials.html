@@ -1,0 +1,577 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CareerLaunch — Study Materials</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .study-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    
+    .study-hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      color: white;
+    }
+    
+    .study-hero p {
+      font-size: 20px;
+      margin: 0;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .study-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .category-section {
+      margin-bottom: 60px;
+    }
+    
+    .category-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .category-title::before {
+      content: '';
+      width: 6px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+      border-radius: 3px;
+    }
+    
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    
+    .material-card {
+      background: var(--background-white);
+      border-radius: var(--border-radius-large);
+      padding: 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-light);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .material-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+    }
+    
+    .material-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+    }
+    
+    .material-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .material-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--border-radius);
+      background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .material-info h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .material-info p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    
+    .material-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .material-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--primary-blue);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      font-size: 14px;
+      transition: var(--transition);
+    }
+    
+    .material-link:hover {
+      background: var(--primary-blue-dark);
+      transform: translateY(-1px);
+    }
+    
+    .material-link.secondary {
+      background: var(--background-light);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+    
+    .material-link.secondary:hover {
+      background: var(--border-light);
+    }
+    
+    .difficulty-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .difficulty-beginner {
+      background: #e8f5e8;
+      color: #2e7d32;
+    }
+    
+    .difficulty-intermediate {
+      background: #fff3e0;
+      color: #f57c00;
+    }
+    
+    .difficulty-advanced {
+      background: #ffebee;
+      color: #c62828;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border-light);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-card {
+      background: var(--background-white);
+      padding: 24px;
+      border-radius: var(--border-radius-large);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      box-shadow: var(--shadow-light);
+    }
+    
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-hero">
+    <div class="top-row">
+      <div class="logo">CareerLaunch</div>
+      <div class="profile-section">
+        <button class="btn-outline" onclick="location.href='/categories'">← Back to Categories</button>
+        <button class="profile-btn" id="profileToggle">Profile ▼</button>
+        <div id="profileDropdown" class="profile-dropdown">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar"></div>
+            <div class="profile-info">
+              <h4 id="profileName">User</h4>
+              <p id="profileEmail"></p>
+            </div>
+          </div>
+          
+          <div class="profile-section-item">
+            <div class="profile-section-title">Resume</div>
+            <div class="resume-upload">
+              <form id="resumeForm" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".pdf,.doc,.docx" />
+                <input type="hidden" name="email" id="resumeEmail" />
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+                  <button type="submit" class="btn">Upload</button>
+                </div>
+              </form>
+              <div class="resume-status" id="resumeStatus">No resume uploaded</div>
+            </div>
+          </div>
+          
+          <div class="profile-section-item">
+            <div class="profile-section-title">Quick Links</div>
+            <div class="profile-links">
+              <a href="/dashboard" class="profile-link dashboard">Dashboard</a>
+              <a href="/jobs" class="profile-link">Browse Jobs</a>
+              <a href="#" class="profile-link resume" id="resumeLink" target="_blank">View Resume</a>
+              <a href="#" class="profile-link logout" id="logoutLink">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="study-hero">
+    <h1>Study Materials</h1>
+    <p>Comprehensive resources to help you succeed in your career journey. From beginner to advanced, we've got you covered.</p>
+  </div>
+
+  <div class="study-container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Resources</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Free Access</div>
+      </div>
+    </div>
+
+    <div class="category-section">
+      <h2 class="category-title">Programming & Development</h2>
+      <div class="materials-grid">
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">🐍</div>
+            <div class="material-info">
+              <h3>Python Fundamentals</h3>
+              <p>Learn Python from scratch with hands-on exercises and real-world projects</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://docs.python.org/3/tutorial/" target="_blank" class="material-link">Start Learning</a>
+            <a href="https://www.codecademy.com/learn/learn-python-3" target="_blank" class="material-link secondary">Practice</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">⚛️</div>
+            <div class="material-info">
+              <h3>React.js Mastery</h3>
+              <p>Build modern web applications with React.js, hooks, and state management</p>
+              <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://reactjs.org/docs/getting-started.html" target="_blank" class="material-link">Start Learning</a>
+            <a href="https://react.dev/learn" target="_blank" class="material-link secondary">React Docs</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">☁️</div>
+            <div class="material-info">
+              <h3>Cloud Computing</h3>
+              <p>Master AWS, Azure, and Google Cloud Platform fundamentals</p>
+              <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://aws.amazon.com/training/" target="_blank" class="material-link">AWS Training</a>
+            <a href="https://learn.microsoft.com/en-us/azure/" target="_blank" class="material-link secondary">Azure Learn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-section">
+      <h2 class="category-title">Data Science & Analytics</h2>
+      <div class="materials-grid">
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">📊</div>
+            <div class="material-info">
+              <h3>Data Analysis with Pandas</h3>
+              <p>Learn data manipulation, analysis, and visualization with Python</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://pandas.pydata.org/docs/getting_started/index.html" target="_blank" class="material-link">Pandas Docs</a>
+            <a href="https://www.kaggle.com/learn/pandas" target="_blank" class="material-link secondary">Kaggle Course</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">🤖</div>
+            <div class="material-info">
+              <h3>Machine Learning Basics</h3>
+              <p>Introduction to ML algorithms, scikit-learn, and model evaluation</p>
+              <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" class="material-link">Scikit-learn</a>
+            <a href="https://www.coursera.org/learn/machine-learning" target="_blank" class="material-link secondary">Coursera</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-section">
+      <h2 class="category-title">Career Development</h2>
+      <div class="materials-grid">
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">📝</div>
+            <div class="material-info">
+              <h3>Resume Writing Guide</h3>
+              <p>Create compelling resumes that get noticed by recruiters and hiring managers</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://www.indeed.com/career-advice/resumes-cover-letters/how-to-write-a-resume" target="_blank" class="material-link">Read Guide</a>
+            <a href="#" class="material-link secondary" onclick="uploadResume()">Upload Resume</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">🎯</div>
+            <div class="material-info">
+              <h3>Interview Preparation</h3>
+              <p>Master technical and behavioral interviews with practice questions</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://leetcode.com/" target="_blank" class="material-link">Practice Coding</a>
+            <a href="https://www.hackerrank.com/interview/interview-preparation-kit" target="_blank" class="material-link secondary">Interview Prep</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">🌐</div>
+            <div class="material-info">
+              <h3>Networking & LinkedIn</h3>
+              <p>Build your professional network and optimize your LinkedIn profile</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://www.linkedin.com/learning/" target="_blank" class="material-link">LinkedIn Learning</a>
+            <a href="https://blog.linkedin.com/" target="_blank" class="material-link secondary">LinkedIn Blog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-section">
+      <h2 class="category-title">Design & UX</h2>
+      <div class="materials-grid">
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">🎨</div>
+            <div class="material-info">
+              <h3>UI/UX Design Principles</h3>
+              <p>Learn design thinking, user research, and interface design</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://www.figma.com/design-education/" target="_blank" class="material-link">Figma Education</a>
+            <a href="https://www.interaction-design.org/" target="_blank" class="material-link secondary">IDF</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">📱</div>
+            <div class="material-info">
+              <h3>Mobile App Design</h3>
+              <p>Design mobile-first experiences and learn platform guidelines</p>
+              <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://developer.apple.com/design/" target="_blank" class="material-link">iOS Design</a>
+            <a href="https://material.io/design" target="_blank" class="material-link secondary">Material Design</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-section">
+      <h2 class="category-title">Business & Marketing</h2>
+      <div class="materials-grid">
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">📈</div>
+            <div class="material-info">
+              <h3>Digital Marketing</h3>
+              <p>SEO, social media marketing, and digital advertising strategies</p>
+              <span class="difficulty-badge difficulty-beginner">Beginner</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://learndigital.withgoogle.com/digitalgarage" target="_blank" class="material-link">Google Garage</a>
+            <a href="https://blog.hubspot.com/marketing" target="_blank" class="material-link secondary">HubSpot Blog</a>
+          </div>
+        </div>
+
+        <div class="material-card">
+          <div class="material-header">
+            <div class="material-icon">💼</div>
+            <div class="material-info">
+              <h3>Project Management</h3>
+              <p>Agile methodologies, Scrum, and project planning techniques</p>
+              <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="material-actions">
+            <a href="https://www.scrum.org/" target="_blank" class="material-link">Scrum.org</a>
+            <a href="https://www.atlassian.com/agile" target="_blank" class="material-link secondary">Atlassian</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script>
+    function uploadResume() {
+      const profileToggle = document.getElementById('profileToggle');
+      const dropdown = document.getElementById('profileDropdown');
+      
+      profileToggle.click();
+      dropdown.classList.add('show');
+      
+      // Scroll to resume section
+      setTimeout(() => {
+        const resumeSection = document.querySelector('.resume-upload');
+        resumeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    // Initialize profile avatar with user's initial
+    document.addEventListener('DOMContentLoaded', () => {
+      let user = JSON.parse(localStorage.getItem('career_user') || '{}');
+      
+      // Set demo user if no user found
+      if (!user.email) {
+        user.email = 'demo@careerlaunch.com';
+        localStorage.setItem('career_user', JSON.stringify(user));
+      }
+      
+      if (user.email) {
+        const avatar = document.getElementById('profileAvatar');
+        const name = document.getElementById('profileName');
+        
+        if (avatar) avatar.textContent = user.email.charAt(0).toUpperCase();
+        if (name) name.textContent = user.email.split('@')[0];
+      }
+    });
+  </script>
+</body>
+</html>

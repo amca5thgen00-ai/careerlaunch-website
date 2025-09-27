@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CareerLaunch — Jobs</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="top-hero">
+    <div class="top-row">
+      <div style="font-weight:800">CareerLaunch</div>
+      <div class="profile-section">
+        <button class="btn-outline" onclick="location.href='/categories'">Categories</button>
+        <button class="profile-btn" id="profileToggle">Profile ▼</button>
+        <div id="profileDropdown" class="profile-dropdown">
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar"></div>
+            <div class="profile-info">
+              <h4 id="profileName">User</h4>
+              <p id="profileEmail"></p>
+            </div>
+          </div>
+          
+          <div class="profile-section-item">
+            <div class="profile-section-title">Resume</div>
+            <div class="resume-upload">
+          <form id="resumeForm" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".pdf,.doc,.docx" />
+            <input type="hidden" name="email" id="resumeEmail" />
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+              <button type="submit" class="btn">Upload</button>
+            </div>
+          </form>
+              <div class="resume-status" id="resumeStatus">No resume uploaded</div>
+            </div>
+          </div>
+          
+          <div class="profile-section-item">
+            <div class="profile-section-title">Quick Links</div>
+            <div class="profile-links">
+              <a href="/dashboard" class="profile-link dashboard">Dashboard</a>
+              <a href="/categories" class="profile-link">Browse Categories</a>
+              <a href="#" class="profile-link resume" id="resumeLink" target="_blank">View Resume</a>
+              <a href="/study_materials" class="profile-link study" target="_blank">Study Materials</a>
+              <a href="#" class="profile-link logout" id="logoutLink">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 id="heading">Jobs</h2>
+
+    <div class="controls">
+      <input id="search" placeholder="Search jobs..." class="search-input" />
+      <button class="btn" id="searchBtn">🔍 Search</button>
+      <button class="btn-outline" onclick="location.href='/categories'">Categories</button>
+    </div>
+
+    <div id="jobsGrid" class="cards"></div>
+  </div>
+
+<script src="/static/app.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const category = params.get('category');
+const all = params.get('all');
+
+document.getElementById('heading').innerText = category ? (category + " jobs") : "All jobs";
+
+// Enhanced job search with category filtering
+class CategoryJobSearch extends JobSearch {
+  constructor() {
+    super();
+    this.setupCategoryFilter();
+  }
+
+  setupCategoryFilter() {
+    // Override the filterJobs method to include category filtering
+    const originalFilterJobs = this.filterJobs.bind(this);
+    this.filterJobs = () => {
+      let list = this.jobs.slice();
+      
+      // Apply category filter
+      if (!all && category) {
+        const cat = category.toLowerCase();
+        const categoryMap = {
+          'engineering': ['engineer', 'developer', 'software', 'devops', 'backend', 'frontend', 'mobile'],
+          'data': ['data', 'ml', 'machine', 'analyst', 'scientist'],
+          'design': ['design', 'ux', 'ui', 'graphic'],
+          'marketing': ['marketing', 'seo', 'content', 'ads'],
+          'sales': ['sales', 'account', 'business'],
+          'hr': ['hr', 'talent', 'recruit'],
+          'finance': ['finance', 'risk', 'account', 'analyst'],
+          'operations': ['operations', 'supply', 'logistic', 'ops'],
+          'internship': ['intern']
+        };
+        const keywords = categoryMap[cat] || [cat];
+        list = list.filter(job => {
+          const text = `${job.title} ${job.description} ${job.company}`.toLowerCase();
+          return keywords.some(keyword => text.includes(keyword));
+        });
+      }
+
+      // Apply search filter
+      const searchInput = document.getElementById('search');
+      const query = searchInput?.value?.toLowerCase() || '';
+      if (query) {
+        list = list.filter(job => {
+          const searchText = `${job.title} ${job.company} ${job.description} ${job.location}`.toLowerCase();
+          return searchText.includes(query);
+        });
+      }
+
+      this.filteredJobs = list;
+      this.renderJobs();
+    };
+  }
+
+  createJobCard(job) {
+    const skillsHtml = this.extractSkills(job.description);
+    
+    return `
+      <div class="job-card" onclick="apply(${job.id})">
+        <div class="job-title">${this.escapeHtml(job.title)}</div>
+        <div class="job-meta">
+          <span>${this.escapeHtml(job.company)}</span>
+          <span>•</span>
+          <span>${this.escapeHtml(job.location)}</span>
+          <span>•</span>
+          <span>${job.experience} yrs</span>
+        </div>
+        <div class="job-description">
+          ${this.escapeHtml(job.description?.replace(/Skills:.*$/i, '') || '')}
+        </div>
+        ${skillsHtml}
+        <div class="job-actions">
+          <button class="btn" onclick="event.stopPropagation(); apply(${job.id})">Apply</button>
+          <button class="btn-outline" onclick="event.stopPropagation(); recommend(${job.id})">Recommend</button>
+        </div>
+      </div>
+    `;
+  }
+
+  extractSkills(description) {
+    if (!description?.toLowerCase().includes('skills:')) return '';
+    
+    const parts = description.split(/skills:/i);
+    const skills = parts[1]?.trim();
+    
+    if (!skills) return '';
+    
+    return `
+      <div class="job-skills">
+        <strong>Skills:</strong> ${this.escapeHtml(skills)}
+      </div>
+    `;
+  }
+}
+
+// Initialize profile avatar with user's initial
+document.addEventListener('DOMContentLoaded', () => {
+  let user = JSON.parse(localStorage.getItem('career_user') || '{}');
+  
+  // Set demo user if no user found
+  if (!user.email) {
+    user.email = 'demo@careerlaunch.com';
+    localStorage.setItem('career_user', JSON.stringify(user));
+  }
+  
+  if(user.email) {
+    const avatar = document.getElementById('profileAvatar');
+    const name = document.getElementById('profileName');
+    
+    if (avatar) avatar.textContent = user.email.charAt(0).toUpperCase();
+    if (name) name.textContent = user.email.split('@')[0];
+  }
+
+  // Initialize job search
+  new CategoryJobSearch();
+});
+</script>
+</body>
+</html>
